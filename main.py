@@ -4,6 +4,9 @@ import AHTx0, SEN69C, prometheus
 
 #PICO 2W
 
+i2c0 = pin.I2C(0, scl=pin.Pin(17), sda=pin.Pin(16), freq=400000)
+i2c1 = pin.I2C(1, scl=pin.Pin(15), sda=pin.Pin(14), freq=400000)
+
 led = pin.Pin(25, pin.Pin.OUT)
 
 ahtTable = []
@@ -17,7 +20,7 @@ prometheusState = False
 
 async def ahtLoop():
 	try:
-		aht = AHTx0.AHT20()
+		aht = AHTx0.AHT20(i2c0)
 		aht.initialize()
 	except Exception as e:
 		print("AHT20 error: " + str(e))
@@ -43,7 +46,7 @@ async def ahtLoop():
 
 async def sen69cLoop():
 	try:
-		sen69c = SEN69C.SEN69C()
+		sen69c = SEN69C.SEN69C(i2c1)
 		sen69c.initialize()
 	except Exception as e:
 		print("SEN69C error: " + str(e))
